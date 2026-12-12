@@ -4,3 +4,9 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+anyhow = "1.0.105"
+chrono = { version = "0.4.46", default-features = false, features = ["alloc"] }
+clap = { version = "4", features = ["derive"] }
+pgp = { version = "0.22", features = ["large-rsa", "pqc"] }
+terminal_size = "0.4.4"
+unicode-width = "0.2.3"
