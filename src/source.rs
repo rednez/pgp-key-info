@@ -36,8 +36,13 @@ pub fn read(target: Option<&str>) -> Result<Vec<u8>> {
             Ok(handle) => lookup_cert(&handle),
             // GnuPG would read these as a Key ID too, short (forgeable) ones included.
             Err(e) if looks_like_key_id(query) => bail!("'{query}': {e}"),
-            Err(_) => from_gnupg(query)?
-                .with_context(|| format!("'{query}': no such file or key in the GnuPG keyring")),
+            Err(_) => match from_gnupg(query)? {
+                Lookup::Found(data) => Ok(data),
+                Lookup::NotFound => bail!("'{query}': no such file or key in the GnuPG keyring"),
+                Lookup::NotInstalled => {
+                    bail!("'{query}': no such file, and gpg is not installed to look up the key")
+                }
+            },
         },
     }
 }
@@ -79,37 +84,71 @@ fn looks_like_key_id(query: &str) -> bool {
 pub fn lookup_cert(handle: &str) -> Result<Vec<u8>> {
     // The Sequoia store, as in `sq inspect --cert`; an sq failure does not stop us from trying GnuPG.
     let sq = from_sequoia(handle);
-    if let Ok(Some(data)) = sq {
+    if let Ok(Lookup::Found(data)) = sq {
         return Ok(data);
     }
     let gpg = from_gnupg(handle);
-    if let Ok(Some(data)) = gpg {
+    if let Ok(Lookup::Found(data)) = gpg {
         return Ok(data);
     }
-    sq?;
-    gpg?;
-    bail!("key {handle} not found in the Sequoia certificate store or the GnuPG keyring")
+    let (sq, gpg) = (sq?, gpg?);
+    bail!(not_found(
+        handle,
+        !matches!(sq, Lookup::NotInstalled),
+        !matches!(gpg, Lookup::NotInstalled),
+    ))
 }
 
-fn from_sequoia(handle: &str) -> Result<Option<Vec<u8>>> {
+fn not_found(handle: &str, has_sq: bool, has_gpg: bool) -> String {
+    match (has_sq, has_gpg) {
+        (true, true) => {
+            format!("key {handle} not found in the Sequoia certificate store or the GnuPG keyring")
+        }
+        (true, false) => format!(
+            "key {handle} not found in the Sequoia certificate store (gpg is not installed)"
+        ),
+        (false, true) => {
+            format!("key {handle} not found in the GnuPG keyring (sq is not installed)")
+        }
+        (false, false) => format!("cannot look up key {handle}: neither sq nor gpg is installed"),
+    }
+}
+
+enum Lookup {
+    Found(Vec<u8>),
+    NotFound,
+    NotInstalled,
+}
+
+impl Lookup {
+    fn exported(data: Vec<u8>) -> Self {
+        if data.is_empty() {
+            Lookup::NotFound
+        } else {
+            Lookup::Found(data)
+        }
+    }
+}
+
+fn from_sequoia(handle: &str) -> Result<Lookup> {
     let Some(output) = run("sq", &["cert", "export", "--cert", handle])? else {
-        return Ok(None);
+        return Ok(Lookup::NotInstalled);
     };
     if output.status.success() {
-        return Ok(Some(output.stdout).filter(|d| !d.is_empty()));
+        return Ok(Lookup::exported(output.stdout));
     }
     let stderr = String::from_utf8_lossy(&output.stderr);
     if stderr.contains("not found") {
-        return Ok(None);
+        return Ok(Lookup::NotFound);
     }
     bail!("sq failed: {}", one_line(&stderr))
 }
 
 /// Exports only the public part, so a password is never needed.
-fn from_gnupg(query: &str) -> Result<Option<Vec<u8>>> {
+fn from_gnupg(query: &str) -> Result<Lookup> {
     let args = ["--batch", "--quiet", "--export", "--", query];
     let Some(output) = run("gpg", &args)? else {
-        return Ok(None);
+        return Ok(Lookup::NotInstalled);
     };
     if !output.status.success() {
         bail!(
@@ -117,7 +156,7 @@ fn from_gnupg(query: &str) -> Result<Option<Vec<u8>>> {
             one_line(&String::from_utf8_lossy(&output.stderr))
         );
     }
-    Ok(Some(output.stdout).filter(|d| !d.is_empty()))
+    Ok(Lookup::exported(output.stdout))
 }
 
 /// `None` if the program is not installed.
@@ -149,6 +188,14 @@ mod tests {
         for bad in ["", "1234", "56F618D0", "olena@example.org"] {
             assert!(parse_handle(bad).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn not_found_names_missing_tools() {
+        assert!(!not_found("ID", true, true).contains("installed"));
+        assert!(not_found("ID", true, false).ends_with("(gpg is not installed)"));
+        assert!(not_found("ID", false, true).ends_with("(sq is not installed)"));
+        assert!(not_found("ID", false, false).ends_with("neither sq nor gpg is installed"));
     }
 
     #[test]
