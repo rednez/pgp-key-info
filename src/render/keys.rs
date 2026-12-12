@@ -68,11 +68,11 @@ fn key_body(key: &Key, role: &str, max: usize) -> Vec<Line> {
 
 fn cap_tag(cap: &Cap, alive: bool) -> Span {
     let (label, color) = match cap {
-        Cap::Certify => ("certification", PINK),
-        Cap::Sign => ("signing", ACCENT),
-        Cap::EncryptComms => ("transport encryption", CYAN),
-        Cap::EncryptStorage => ("data-at-rest encryption", CYAN),
-        Cap::Auth => ("authentication", GREEN),
+        Cap::Certify => ("certify (C)", PINK),
+        Cap::Sign => ("sign (S)", ACCENT),
+        Cap::EncryptComms => ("encrypt messages (E)", CYAN),
+        Cap::EncryptStorage => ("encrypt storage (E)", CYAN),
+        Cap::Auth => ("authenticate (A)", GREEN),
     };
     span(format!("▪ {label} ")).fg(if alive { color } else { MUTED })
 }

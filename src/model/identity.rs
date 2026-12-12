@@ -74,9 +74,9 @@ fn user_attribute(attr: &SignedUserAttribute, pk: &PublicKey, now: i64) -> Ident
     let (status, _) = check_binding(&attr.signatures, pk, Tag::UserAttribute, &attr.attr, now);
     let name = match &attr.attr {
         UserAttribute::Image { data, .. } => {
-            format!("User Attribute: image ({} KiB)", data.len().div_ceil(1024))
+            format!("Photo ID ({} KiB)", data.len().div_ceil(1024))
         }
-        UserAttribute::Unknown { .. } => "User Attribute: unknown type".to_string(),
+        UserAttribute::Unknown { .. } => "Unknown User Attribute".to_string(),
     };
     Identity {
         name,

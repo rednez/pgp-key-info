@@ -11,8 +11,8 @@ pub(super) fn algorithm(key: &impl KeyDetails) -> String {
         PublicParams::DSA(_) => format!("DSA {}", bits(key)),
         PublicParams::Elgamal(_) => format!("Elgamal {}", bits(key)),
         PublicParams::ECDSA(p) => format!("ECDSA ({})", p.curve().name()),
-        PublicParams::ECDH(p) => format!("ECDH ({})", p.curve().name()),
-        PublicParams::EdDSALegacy(p) => format!("EdDSALegacy ({})", p.curve().name()),
+        PublicParams::ECDH(p) => format!("ECDH ({})", plain_curve(p.curve().name())),
+        PublicParams::EdDSALegacy(p) => format!("EdDSA ({})", plain_curve(p.curve().name())),
         _ => match key.algorithm() {
             PublicKeyAlgorithm::MlKem768X25519 => "ML-KEM-768 + X25519".to_string(),
             PublicKeyAlgorithm::MlKem1024X448 => "ML-KEM-1024 + X448".to_string(),
@@ -21,6 +21,11 @@ pub(super) fn algorithm(key: &impl KeyDetails) -> String {
             other => format!("{other:?}"),
         },
     }
+}
+
+/// RFC 9580 appends “Legacy” to the curves of v4 keys; GnuPG does not use that name.
+fn plain_curve(name: &str) -> &str {
+    name.strip_suffix("Legacy").unwrap_or(name)
 }
 
 /// Length of the first MPI (RSA modulus or prime p): the MPI prefix is the bit count.

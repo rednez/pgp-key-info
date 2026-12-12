@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-`pgp-key-info` is a Rust CLI (edition 2024) that shows the details of an OpenPGP key as styled cards in the terminal. UI text is in English and follows OpenPGP terminology (RFC 9580: certificate, primary key, subkey, User ID, key flags).
+`pgp-key-info` is a Rust CLI (edition 2024) that shows the details of an OpenPGP key as styled cards in the terminal. UI text is in English and must be clear to both PGP and GnuPG users: prefer words both know (key, primary key, subkey, User ID, fingerprint) over RFC 9580-only (EdDSALegacy, Transferable Secret Key) or gpg-only ones, and show gpg letters next to key flags (`sign (S)`).
 
 Pipeline: `source` → `model` → `render`, drawn with the primitives in `ui.rs` (colors, wrapping, cards).
 

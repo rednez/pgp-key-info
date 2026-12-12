@@ -2,7 +2,7 @@
    █▄▀▄▄▀▄█    Legacy
    ▀▄▀  ▀▄▀    legacy@example.org
   █▀▄▀▀▀▀▄▀█
-   ▀▀▀▄▄▀▀▀    OpenPGP Certificate · RSA 1024 · v4
+   ▀▀▀▄▄▀▀▀    OpenPGP public key (certificate) · RSA 1024 · v4
    █ █▀▀█ █     Expired
 
 ╭─ Warnings ───────────────────────────────────────────────────────────────────────╮
@@ -28,7 +28,7 @@
 │  ◆ RSA 1024                                                           ◷ expired  │
 │    98A58F5C6B9ACBD04EC0DC374BEF787FDD318F6C                                      │
 │    Primary key · 2015-01-01 → 2016-12-31                                         │
-│    ▪ certification  ▪ signing  ○ secret key: absent                              │
+│    ▪ certify (C)  ▪ sign (S)  ○ secret key: absent                               │
 ╰──────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Preferred algorithms ───────────────────────────────────────────────────────────╮
 │  Symmetric    AES-256 › AES-192 › AES-128 › TripleDES                            │

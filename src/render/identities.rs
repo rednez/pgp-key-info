@@ -49,7 +49,7 @@ fn remarks(id: &Identity) -> Vec<String> {
     if id.certifications > 0 {
         out.push(plural(
             id.certifications as i64,
-            "unverified third-party certification",
+            "unverified third-party key signature",
         ));
     }
     if let Status::Revoked {

@@ -54,14 +54,12 @@ fn primary_status(primary: &Key, now: i64) -> Option<Note> {
     match &primary.status {
         Status::Revoked {
             reason: Some(reason),
-        } => Some(danger(format!(
-            "This certificate has been revoked: {reason}."
-        ))),
+        } => Some(danger(format!("This key has been revoked: {reason}."))),
         Status::Revoked { reason: None } => {
-            Some(danger("This certificate has been revoked. Do not use it."))
+            Some(danger("This key has been revoked. Do not use it."))
         }
         Status::Unverified => Some(danger(
-            "No valid self-signature: the contents of this certificate cannot be trusted.",
+            "No valid self-signature: the contents of this key cannot be trusted.",
         )),
         Status::Expired => Some(danger("The primary key has expired.")),
         Status::Valid => expires_soon(primary, now)
@@ -72,7 +70,7 @@ fn primary_status(primary: &Key, now: i64) -> Option<Note> {
 fn unverified_revocation(primary: &Key, has_revocation: bool) -> Option<Note> {
     let revoked = matches!(primary.status, Status::Revoked { .. });
     (has_revocation && !revoked).then(|| {
-        warning("A Key Revocation signature is present, but the primary key does not verify it.")
+        warning("A revocation signature is present, but the primary key does not verify it.")
     })
 }
 
@@ -104,16 +102,13 @@ fn no_encryption(primary: &Key, subkeys: &[Key]) -> Option<Note> {
             .iter()
             .any(|c| matches!(c, Cap::EncryptComms | Cap::EncryptStorage))
     };
-    (primary.status == Status::Valid && !valid_keys(primary, subkeys).any(can_encrypt)).then(|| {
-        warning(
-            "No valid encryption-capable key: messages cannot be encrypted to this certificate.",
-        )
-    })
+    (primary.status == Status::Valid && !valid_keys(primary, subkeys).any(can_encrypt))
+        .then(|| warning("No valid encryption key: messages cannot be encrypted to this key."))
 }
 
 fn unverified_identities(primary: &Key, identities: &[Identity]) -> Option<Note> {
     (primary.status == Status::Valid && identities.iter().any(|i| i.status == Status::Unverified))
-        .then(|| warning("Some User IDs or User Attributes have no valid self-signature."))
+        .then(|| warning("Some User IDs or photo IDs have no valid self-signature."))
 }
 
 fn unencrypted_secret(primary: &Key, subkeys: &[Key]) -> Option<Note> {
@@ -158,10 +153,10 @@ mod tests {
         assert_eq!(
             texts(&primary, &[], true),
             [
-                "A Key Revocation signature is present, but the primary key does not verify it.",
+                "A revocation signature is present, but the primary key does not verify it.",
                 "The primary key creation time is in the future.",
                 "RSA 1024 (ID): key size is too small.",
-                "No valid encryption-capable key: messages cannot be encrypted to this certificate.",
+                "No valid encryption key: messages cannot be encrypted to this key.",
                 "Secret key material is not encrypted.",
             ]
         );

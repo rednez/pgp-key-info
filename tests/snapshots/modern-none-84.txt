@@ -2,7 +2,7 @@
   ▄▀▄ ▀▀ ▄▀▄   Olena Testova
   █▄▀ ▀▀ ▀▄█   olena@example.com
   █▄ █  █ ▄█
-  ▀█  ▀▀  █▀   OpenPGP Certificate · EdDSALegacy (Ed25519Legacy) · v4
+  ▀█  ▀▀  █▀   OpenPGP public key (certificate) · EdDSA (Ed25519) · v4
   ▄▄ █▀▀█ ▄▄    Valid
 
 ╭─ Fingerprint ────────────────────────────────────────────────────────────────────╮
@@ -30,20 +30,20 @@
 │    User ID information is no longer valid                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Keys 3 ─────────────────────────────────────────────────────────────────────────╮
-│  ◆ EdDSALegacy (Ed25519Legacy)                                          ✔ valid  │
+│  ◆ EdDSA (Ed25519)                                                      ✔ valid  │
 │    58CB65B61E8669E26143842E861ACA2156F618D0                                      │
 │    Primary key · 2026-12-10 → 2036-12-07                                         │
-│    ▪ certification  ▪ signing  ○ secret key: absent                              │
+│    ▪ certify (C)  ▪ sign (S)  ○ secret key: absent                               │
 │  │                                                                               │
-│  ├─ ◇ ECDH (Curve25519Legacy)                                           ✔ valid  │
+│  ├─ ◇ ECDH (Curve25519)                                                 ✔ valid  │
 │  │    09B18712C7925C53F0182187C53F157BD0E28E9E                                   │
 │  │    Subkey · 2026-12-10 → 2028-12-09                                           │
-│  │    ▪ transport encryption  ▪ data-at-rest encryption  ○ secret key: absent    │
+│  │    ▪ encrypt messages (E)  ▪ encrypt storage (E)  ○ secret key: absent        │
 │  │                                                                               │
-│  ╰─ ◇ EdDSALegacy (Ed25519Legacy)                                       ✔ valid  │
+│  ╰─ ◇ EdDSA (Ed25519)                                                   ✔ valid  │
 │       177DE2BF2917D448CBDE8202B7855071D783E63A                                   │
 │       Subkey · 2026-12-10 → 2027-12-10                                           │
-│       ▪ authentication  ○ secret key: absent                                     │
+│       ▪ authenticate (A)  ○ secret key: absent                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Preferred algorithms ───────────────────────────────────────────────────────────╮
 │  Symmetric    AES-256 › AES-192 › AES-128 › TripleDES                            │

@@ -23,8 +23,8 @@ pub fn parse(data: &[u8]) -> Result<(Vec<PublicOrSecret>, Vec<String>)> {
 
     if keys.is_empty() {
         match errors.first() {
-            Some(e) => bail!("not an OpenPGP certificate ({e})"),
-            None => bail!("no OpenPGP certificates found in the input"),
+            Some(e) => bail!("not an OpenPGP key ({e})"),
+            None => bail!("no OpenPGP keys found in the input"),
         }
     }
     Ok((keys, errors))

@@ -194,7 +194,7 @@ mod tests {
     fn modern_key() {
         let r = report(MODERN);
         assert_eq!(r.primary.status, Status::Valid);
-        assert_eq!(r.primary.algorithm, "EdDSALegacy (Ed25519Legacy)");
+        assert_eq!(r.primary.algorithm, "EdDSA (Ed25519)");
         assert_eq!(r.primary.caps, [Cap::Certify, Cap::Sign]);
         assert_eq!(r.subkeys[0].caps, [Cap::EncryptComms, Cap::EncryptStorage]);
         assert_eq!(r.subkeys[1].caps, [Cap::Auth]);

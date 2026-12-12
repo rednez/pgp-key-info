@@ -2,8 +2,8 @@
    █▄▀▄▄▀▄█    Legacy
    ▀▄▀  ▀▄▀    legacy@example.org
   █▀▄▀▀▀▀▄▀█
-   ▀▀▀▄▄▀▀▀    OpenPGP Certificate · RSA
-   █ █▀▀█ █    1024 · v4
+   ▀▀▀▄▄▀▀▀    OpenPGP public key
+   █ █▀▀█ █    (certificate) · RSA 1024 · v4
                 Expired
 
 ╭─ Warnings ───────────────────────────────╮
@@ -32,7 +32,7 @@
 │    8F6C                                  │
 │    Primary key · 2015-01-01 →            │
 │    2016-12-31                            │
-│    ▪ certification  ▪ signing            │
+│    ▪ certify (C)  ▪ sign (S)             │
 │    ○ secret key: absent                  │
 ╰──────────────────────────────────────────╯
 ╭─ Preferred algorithms ───────────────────╮

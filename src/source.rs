@@ -36,9 +36,8 @@ pub fn read(target: Option<&str>) -> Result<Vec<u8>> {
             Ok(handle) => lookup_cert(&handle),
             // GnuPG would read these as a Key ID too, short (forgeable) ones included.
             Err(e) if looks_like_key_id(query) => bail!("'{query}': {e}"),
-            Err(_) => from_gnupg(query)?.with_context(|| {
-                format!("'{query}': no such file or certificate in the GnuPG keyring")
-            }),
+            Err(_) => from_gnupg(query)?
+                .with_context(|| format!("'{query}': no such file or key in the GnuPG keyring")),
         },
     }
 }
@@ -89,7 +88,7 @@ pub fn lookup_cert(handle: &str) -> Result<Vec<u8>> {
     }
     sq?;
     gpg?;
-    bail!("certificate {handle} not found in the Sequoia certificate store or the GnuPG keyring")
+    bail!("key {handle} not found in the Sequoia certificate store or the GnuPG keyring")
 }
 
 fn from_sequoia(handle: &str) -> Result<Option<Vec<u8>>> {

@@ -14,7 +14,7 @@ use std::{
 use anyhow::Result;
 use clap::{Parser, ValueEnum};
 
-/// Inspect OpenPGP certificates in the terminal
+/// Inspect OpenPGP keys (certificates) in the terminal
 #[derive(Parser)]
 #[command(
     version,
@@ -30,7 +30,7 @@ struct Args {
     #[arg(value_name = "FILE|QUERY")]
     input: Option<String>,
 
-    /// Inspect the certificate with this fingerprint or Key ID, from the Sequoia
+    /// Inspect the key (certificate) with this fingerprint or Key ID, from the Sequoia
     /// certificate store or the GnuPG keyring (can be repeated)
     #[arg(
         long,
@@ -97,7 +97,7 @@ fn run(args: &Args) -> Result<()> {
     }
     for error in errors {
         eprintln!(
-            "pgpinfo: skipped a malformed certificate: {}",
+            "pgpinfo: skipped a malformed key: {}",
             model::sanitize(&error)
         );
     }

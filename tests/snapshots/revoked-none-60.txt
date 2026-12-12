@@ -2,12 +2,12 @@
   █▄▀█  █▀▄█   Revoked
   ▄▄▀▀▄▄▀▀▄▄   revoked@example.org
   ▀ █▄▀▀▄█ ▀
-  ▄▀ ▀▀▀▀ ▀▄   OpenPGP Certificate · EdDSALegacy
-  ▄  ▀▄▄▀  ▄   (Ed25519Legacy) · v4
+  ▄▀ ▀▀▀▀ ▀▄   OpenPGP public key (certificate) · EdDSA
+  ▄  ▀▄▄▀  ▄   (Ed25519) · v4
                 Revoked
 
 ╭─ Warnings ───────────────────────────────────────────────╮
-│  ✖ This certificate has been revoked. Do not use it.     │
+│  ✖ This key has been revoked. Do not use it.             │
 ╰──────────────────────────────────────────────────────────╯
 ╭─ Fingerprint ────────────────────────────────────────────╮
 │  B278 168B C772 D792 F8B5 D548 DD27 8C5C 85C1 D99E       │
@@ -26,10 +26,10 @@
 │    Primary User ID                                       │
 ╰──────────────────────────────────────────────────────────╯
 ╭─ Keys 1 ─────────────────────────────────────────────────╮
-│  ◆ EdDSALegacy (Ed25519Legacy)                ✖ revoked  │
+│  ◆ EdDSA (Ed25519)                            ✖ revoked  │
 │    B278168BC772D792F8B5D548DD278C5C85C1D99E              │
 │    Primary key · 2026-12-10 → 2031-12-09                 │
-│    ▪ certification  ▪ signing  ○ secret key: absent      │
+│    ▪ certify (C)  ▪ sign (S)  ○ secret key: absent       │
 ╰──────────────────────────────────────────────────────────╯
 ╭─ Preferred algorithms ───────────────────────────────────╮
 │  Symmetric    AES-256 › AES-192 › AES-128 › TripleDES    │

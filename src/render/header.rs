@@ -25,9 +25,9 @@ pub(super) fn header(c: &mut Canvas, report: &Report) {
     text.push(vec![]);
 
     let (kind, color) = if report.is_secret {
-        ("Transferable Secret Key", AMBER)
+        ("OpenPGP secret key", AMBER)
     } else {
-        ("OpenPGP Certificate", MUTED)
+        ("OpenPGP public key (certificate)", MUTED)
     };
     let dot = || span("·").muted();
     let mut about = words(kind, |s| s.fg(color));
