@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-`pgpinfo` is a Rust CLI (edition 2024) that shows the details of an OpenPGP key as styled cards in the terminal. UI text is in English and follows OpenPGP terminology (RFC 9580: certificate, primary key, subkey, User ID, key flags).
+`pgp-key-info` is a Rust CLI (edition 2024) that shows the details of an OpenPGP key as styled cards in the terminal. UI text is in English and follows OpenPGP terminology (RFC 9580: certificate, primary key, subkey, User ID, key flags).
 
 Pipeline: `source.rs` (file / stdin / certificate lookup via `sq cert export`, then `gpg --export`; then parsing via the `pgp` crate) → `model.rs` (key → `Report`) → `render.rs` (`Report` → cards), drawn with the primitives in `ui.rs` (colors, wrapping, cards).
 
