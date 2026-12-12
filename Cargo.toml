@@ -2,6 +2,11 @@
 name = "pgp-key-info"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+description = "Inspect OpenPGP keys (certificates) in the terminal"
+license = "MIT"
+repository = "https://github.com/rednez/pgp-key-info"
+readme = "README.md"
 
 [dependencies]
 anyhow = "1.0.105"
