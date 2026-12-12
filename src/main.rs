@@ -1,3 +1,5 @@
+#[cfg(test)]
+mod fixtures;
 mod model;
 mod render;
 mod source;

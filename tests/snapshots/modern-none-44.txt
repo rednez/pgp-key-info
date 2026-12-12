@@ -1,0 +1,69 @@
+
+  ▄▀▄ ▀▀ ▄▀▄   Olena Testova
+  █▄▀ ▀▀ ▀▄█   olena@example.com
+  █▄ █  █ ▄█
+  ▀█  ▀▀  █▀   OpenPGP Certificate ·
+  ▄▄ █▀▀█ ▄▄   EdDSALegacy (Ed25519Legacy) ·
+               v4
+                Valid
+
+╭─ Fingerprint ────────────────────────────╮
+│  58CB 65B6 1E86 69E2 6143 842E 861A      │
+│  CA21 56F6 18D0                          │
+│                                          │
+│  Key ID  861ACA2156F618D0                │
+╰──────────────────────────────────────────╯
+╭─ Validity ───────────────────────────────╮
+│  Created   2026-12-10 · today            │
+│  Expires   2036-12-07 · in 10 years      │
+│                                          │
+│  ─────────────────────────────────   0%  │
+╰──────────────────────────────────────────╯
+╭─ User IDs 3 ─────────────────────────────╮
+│  ★ Olena Testova                ✔ valid  │
+│    olena@example.com                     │
+│    Primary User ID                       │
+│                                          │
+│  ● Олена Тестова                ✔ valid  │
+│    olena@example.org                     │
+│    робота                                │
+│                                          │
+│  ● Old                        ✖ revoked  │
+│    old@example.net                       │
+│    User ID information is no longer      │
+│    valid                                 │
+╰──────────────────────────────────────────╯
+╭─ Keys 3 ─────────────────────────────────╮
+│  ◆ EdDSALegacy (Ed25519Legacy)  ✔ valid  │
+│    58CB65B61E8669E26143842E861ACA2156F6  │
+│    18D0                                  │
+│    Primary key · 2026-12-10 →            │
+│    2036-12-07                            │
+│    ▪ certification  ▪ signing            │
+│    ○ secret key: absent                  │
+│  │                                       │
+│  ├─ ◇ ECDH (Curve25519Legacy)   ✔ valid  │
+│  │    09B18712C7925C53F0182187C53F157BD  │
+│  │    0E28E9E                            │
+│  │    Subkey · 2026-12-10 → 2028-12-09   │
+│  │    ▪ transport encryption             │
+│  │    ▪ data-at-rest encryption          │
+│  │    ○ secret key: absent               │
+│  │                                       │
+│  ╰─ ◇ EdDSALegacy               ✔ valid  │
+│       (Ed25519Legacy)                    │
+│       177DE2BF2917D448CBDE8202B7855071D  │
+│       783E63A                            │
+│       Subkey · 2026-12-10 → 2027-12-10   │
+│       ▪ authentication                   │
+│       ○ secret key: absent               │
+╰──────────────────────────────────────────╯
+╭─ Preferred algorithms ───────────────────╮
+│  Symmetric    AES-256 › AES-192 ›        │
+│               AES-128 › TripleDES        │
+│  Hash         SHA2-512 › SHA2-384 ›      │
+│               SHA2-256 › SHA2-224 ›      │
+│               SHA-1                      │
+│  Compression  ZLIB › BZip2 › ZIP         │
+╰──────────────────────────────────────────╯
+

@@ -6,16 +6,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `pgp-key-info` is a Rust CLI (edition 2024) that shows the details of an OpenPGP key as styled cards in the terminal. UI text is in English and follows OpenPGP terminology (RFC 9580: certificate, primary key, subkey, User ID, key flags).
 
-Pipeline: `source.rs` (file / stdin / certificate lookup via `sq cert export`, then `gpg --export`; then parsing via the `pgp` crate) → `model.rs` (key → `Report`) → `render.rs` (`Report` → cards), drawn with the primitives in `ui.rs` (colors, wrapping, cards).
+Pipeline: `source` → `model` → `render`, drawn with the primitives in `ui.rs` (colors, wrapping, cards).
+
+- `source.rs`: file / stdin / certificate lookup via `sq cert export`, then `gpg --export`. `source/parse.rs`: bytes → keys via the `pgp` crate. `source/secrets.rs`: which secret keys the local keystores hold.
+- `model.rs`: the `Report` types, `analyze` (key → `Report`) and `sanitize`. Submodules: `signature` (facts stated by one signature), `identity`, `key`, `secret`, `algorithm`, `notes` (one function per warning).
+- `render.rs`: `Report` → cards, in order. Submodules: `header`, `identities`, `keys`, `cards` (the small ones), `format` (wording of dates, counts and statuses).
 
 Rules that are easy to break:
 
-- Only cryptographically verified self-signatures may influence dates, capabilities or status (`model.rs`).
+- Only cryptographically verified self-signatures may influence dates, capabilities or status (`model/identity.rs`, `model/key.rs`).
 - All text originating from a key must go through `model::sanitize` (terminal escape injection).
 - No line may exceed the canvas width; `layout_fits_any_width` checks this.
 - Lookups (`--cert`, queries) export public certificates only, never secret ones.
 
-`tests/fixtures/` holds public keys of throwaway identities.
+`tests/fixtures/` holds public keys of throwaway identities. `tests/snapshots/` holds the full `render` output for them; after an intended output change run `UPDATE_SNAPSHOTS=1 cargo test snapshots` and review the diff.
 
 When running lookups by hand, point `GNUPGHOME` and `SEQUOIA_HOME` at throwaway directories.
 
@@ -23,7 +27,7 @@ When running lookups by hand, point `GNUPGHOME` and `SEQUOIA_HOME` at throwaway 
 
 Comments are the exception, not the default: no restating what the code already says, no narrating the change, no section labels.
 
-Before writing one, search the repo for where the reason is already written (this file, `model.rs`, `source.rs`, the tests). If it is there, write nothing — not a shorter copy, not a "see X".
+Before writing one, search the repo for where the reason is already written (this file, the `model` and `source` modules, the tests). If it is there, write nothing — not a shorter copy, not a "see X".
 
 A comment stays only if deleting it loses a fact that exists nowhere else: a spec or external tool constraint (RFC 9580, `gpg`, `sq`), a library bug (e.g. in the `pgp` crate), or a trap the next reader would fall into.
 

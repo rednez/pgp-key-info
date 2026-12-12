@@ -1,0 +1,46 @@
+
+   █▄▀▄▄▀▄█    Legacy
+   ▀▄▀  ▀▄▀    legacy@example.org
+  █▀▄▀▀▀▀▄▀█
+   ▀▀▀▄▄▀▀▀    OpenPGP Certificate · RSA
+   █ █▀▀█ █    1024 · v4
+                Expired
+
+╭─ Warnings ───────────────────────────────╮
+│  ✖ The primary key has expired.          │
+╰──────────────────────────────────────────╯
+╭─ Fingerprint ────────────────────────────╮
+│  98A5 8F5C 6B9A CBD0 4EC0 DC37 4BEF      │
+│  787F DD31 8F6C                          │
+│                                          │
+│  Key ID  4BEF787FDD318F6C                │
+╰──────────────────────────────────────────╯
+╭─ Validity ───────────────────────────────╮
+│  Created   2015-01-01 · 12 years ago     │
+│  Expired   2016-12-31 · 10 years ago     │
+│                                          │
+│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  │
+╰──────────────────────────────────────────╯
+╭─ User IDs 1 ─────────────────────────────╮
+│  ★ Legacy                     ◷ expired  │
+│    legacy@example.org                    │
+│    Primary User ID                       │
+╰──────────────────────────────────────────╯
+╭─ Keys 1 ─────────────────────────────────╮
+│  ◆ RSA 1024                   ◷ expired  │
+│    98A58F5C6B9ACBD04EC0DC374BEF787FDD31  │
+│    8F6C                                  │
+│    Primary key · 2015-01-01 →            │
+│    2016-12-31                            │
+│    ▪ certification  ▪ signing            │
+│    ○ secret key: absent                  │
+╰──────────────────────────────────────────╯
+╭─ Preferred algorithms ───────────────────╮
+│  Symmetric    AES-256 › AES-192 ›        │
+│               AES-128 › TripleDES        │
+│  Hash         SHA2-512 › SHA2-384 ›      │
+│               SHA2-256 › SHA2-224 ›      │
+│               SHA-1                      │
+│  Compression  ZLIB › BZip2 › ZIP         │
+╰──────────────────────────────────────────╯
+

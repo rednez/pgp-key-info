@@ -186,6 +186,24 @@ pub fn justify(left: Vec<Span>, right: Line, max: usize) -> Vec<Line> {
     lines
 }
 
+/// Prefix on the first line, an indent of the same width on the rest.
+/// `body` gets the width left after the prefix.
+pub fn hang(prefix: Span, max: usize, body: impl FnOnce(usize) -> Vec<Line>) -> Vec<Line> {
+    let indent = span(" ".repeat(prefix.width()));
+    body(max - prefix.width())
+        .into_iter()
+        .enumerate()
+        .map(|(i, line)| {
+            let first = if i == 0 {
+                prefix.clone()
+            } else {
+                indent.clone()
+            };
+            std::iter::once(first).chain(line).collect()
+        })
+        .collect()
+}
+
 pub struct Canvas {
     out: String,
     depth: Depth,
