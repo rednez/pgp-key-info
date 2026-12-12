@@ -18,7 +18,7 @@ pub use self::{parse::parse, secrets::keyring_secrets};
 pub fn read(target: Option<&str>) -> Result<Vec<u8>> {
     match target {
         None if io::stdin().is_terminal() => {
-            bail!("no input given; try `pgpinfo --help`")
+            bail!("no input given; try `pgp-key-info --help`")
         }
         None | Some("-") => {
             let mut data = Vec::new();

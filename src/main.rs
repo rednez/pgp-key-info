@@ -19,10 +19,10 @@ use clap::{Parser, ValueEnum};
 #[command(
     version,
     after_help = "Examples:
-  pgpinfo cert.asc
-  pgpinfo --cert 653909A2F0E37C106F5FAF546C8857E0D8E8F074
-  pgpinfo alice@example.org
-  curl -s https://example.org/key.asc | pgpinfo"
+  pgp-key-info cert.asc
+  pgp-key-info --cert 653909A2F0E37C106F5FAF546C8857E0D8E8F074
+  pgp-key-info alice@example.org
+  curl -s https://example.org/key.asc | pgp-key-info"
 )]
 struct Args {
     /// File to read ('-' for stdin); if there is no such file, look it up as a
@@ -57,7 +57,7 @@ fn main() -> ExitCode {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
             // The text may contain content from a foreign file, so sanitize it too.
-            eprintln!("pgpinfo: {}", model::sanitize(&format!("{e:#}")));
+            eprintln!("pgp-key-info: {}", model::sanitize(&format!("{e:#}")));
             ExitCode::FAILURE
         }
     }
@@ -97,7 +97,7 @@ fn run(args: &Args) -> Result<()> {
     }
     for error in errors {
         eprintln!(
-            "pgpinfo: skipped a malformed key: {}",
+            "pgp-key-info: skipped a malformed key: {}",
             model::sanitize(&error)
         );
     }
