@@ -17,7 +17,7 @@ Rules that are easy to break:
 - Only cryptographically verified self-signatures may influence dates, capabilities or status (`model/identity.rs`, `model/key.rs`).
 - All text originating from a key must go through `model::sanitize` (terminal escape injection).
 - No line may exceed the canvas width; `layout_fits_any_width` checks this.
-- Lookups (`--cert`, queries) export public certificates only, never secret ones.
+- Lookups (`--key`, queries) export public certificates only, never secret ones.
 
 `tests/fixtures/` holds public keys of throwaway identities. `tests/snapshots/` holds the full `render` output for them; after an intended output change run `UPDATE_SNAPSHOTS=1 cargo test snapshots` and review the diff.
 

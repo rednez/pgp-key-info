@@ -20,7 +20,7 @@ use clap::{Parser, ValueEnum};
     version,
     after_help = "Examples:
   pgp-key-info cert.asc
-  pgp-key-info --cert 653909A2F0E37C106F5FAF546C8857E0D8E8F074
+  pgp-key-info --key 653909A2F0E37C106F5FAF546C8857E0D8E8F074
   pgp-key-info alice@example.org
   curl -s https://example.org/key.asc | pgp-key-info"
 )]
@@ -38,7 +38,7 @@ struct Args {
         value_parser = source::parse_handle,
         conflicts_with = "input"
     )]
-    cert: Vec<String>,
+    key: Vec<String>,
 
     /// When to use colors
     #[arg(long, value_enum, default_value_t = Color::Auto, value_name = "WHEN")]
@@ -64,9 +64,9 @@ fn main() -> ExitCode {
 }
 
 fn run(args: &Args) -> Result<()> {
-    let inputs = match args.cert.as_slice() {
+    let inputs = match args.key.as_slice() {
         [] => vec![source::read(args.input.as_deref())?],
-        certs => certs
+        handles => handles
             .iter()
             .map(|handle| source::lookup_cert(handle))
             .collect::<Result<_>>()?,
